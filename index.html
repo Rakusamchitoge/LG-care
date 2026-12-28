@@ -937,8 +937,8 @@
       -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 6px 4px calc(6px + var(--safe-bottom));
+      grid-template-columns: repeat(6, 1fr);
+      padding: 6px 2px calc(6px + var(--safe-bottom));
       box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.04);
     }
     .nav-btn {
@@ -949,7 +949,7 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
@@ -1638,6 +1638,65 @@
     @keyframes aiSpin {
       to { transform: rotate(360deg); }
     }
+    /* PHOTO TIMELINE & PC SERVER */
+    .photo-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .photo-toolbar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .photo-toolbar-title { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+    .photo-toolbar-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .photo-conn-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: #F8FAFC; border: 1px solid var(--border-strong); color: #334155;
+      border-radius: 12px; padding: 9px 12px; font-size: 12.5px; margin-bottom: 14px;
+    }
+    .photo-conn-banner.ok { background: var(--green-soft); border-color: #86EFAC; color: #166534; }
+    .photo-conn-banner.warn { background: var(--amber-soft); border-color: #FCD34D; color: #92400E; }
+    .photo-conn-banner.err { background: var(--red-soft); border-color: #FCA5A5; color: #991B1B; }
+    .photo-month-group { margin-bottom: 18px; }
+    .photo-month-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 13px; font-weight: 800; color: var(--text-secondary, #334155);
+      margin: 0 2px 9px; padding-bottom: 5px; border-bottom: 1px solid var(--border);
+    }
+    .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 640px) { .photo-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; } }
+    @media (min-width: 1080px) { .photo-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
+    .photo-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; cursor: pointer; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .photo-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.09); border-color: #FDBA74; }
+    .photo-card-media { aspect-ratio: 4 / 3; background: #F1F5F9; position: relative; overflow: hidden; }
+    .photo-card-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-card-placeholder {
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 4px; font-size: 24px; color: var(--muted);
+    }
+    .photo-card-placeholder span { font-size: 11px; font-weight: 600; }
+    .photo-card-body { padding: 8px 10px 10px; }
+    .photo-card-time { font-size: 11.5px; font-weight: 800; color: var(--primary-dark, #C2410C); font-variant-numeric: tabular-nums; }
+    .photo-card-note { font-size: 12px; color: var(--text-secondary, #334155); margin-top: 3px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .photo-status-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .photo-status-pill { font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border-strong, #CBD5E1); background: #F8FAFC; color: #475569; }
+    .photo-status-pill.ok { background: var(--green-soft); border-color: #86EFAC; color: #166534; }
+    .photo-status-pill.err { background: var(--red-soft); border-color: #FCA5A5; color: #991B1B; }
+    .photo-status-pill.off { background: #F1F5F9; border-color: #CBD5E1; color: #64748B; }
+    .btn-inline-copy {
+      background: #FFFFFF; border: 1px solid var(--border-strong, #CBD5E1); color: var(--text);
+      font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 7px; cursor: pointer;
+    }
+    .btn-inline-copy:hover { background: #F1F5F9; }
+    .photo-upload-preview { width: 100%; max-height: 240px; object-fit: contain; border-radius: 12px; background: #F1F5F9; margin-bottom: 10px; border: 1px solid var(--border); }
+    .lightbox-sheet { max-width: 780px; }
+    .lightbox-media-wrap {
+      background: #0F172A; border-radius: 14px; min-height: 240px; max-height: 62vh;
+      display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 12px;
+    }
+    .lightbox-img { max-width: 100%; max-height: 62vh; object-fit: contain; display: block; }
+    .lightbox-status { color: #E2E8F0; font-size: 13px; padding: 24px; text-align: center; }
+    .lightbox-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .lightbox-actions .btn { flex: 1; min-width: 110px; }
+    .modal-close-btn { background: #F1F5F9; border: none; width: 30px; height: 30px; border-radius: 99px; font-size: 15px; cursor: pointer; color: var(--muted); display: grid; place-items: center; }
   </style>
 </head>
 <body>
@@ -1685,6 +1744,12 @@
           </span>
           <span>Ghi nhật ký</span>
         </button>
+        <button type="button" class="side-nav-btn" data-tab="photos" onclick="switchTab('photos')">
+          <span class="side-nav-ico">
+            <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"></rect><circle cx="12" cy="13" r="3.5"></circle><path d="M8 6l1.5-2h5L16 6"></path></svg>
+          </span>
+          <span>Kho ảnh (PC)</span>
+        </button>
         <button type="button" class="side-nav-btn" data-tab="weight" onclick="switchTab('weight')">
           <span class="side-nav-ico">
             <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
@@ -1730,7 +1795,10 @@
       <section id="tab-overview" class="tab-pane">
         <div class="ov-back-bar">
           <button type="button" class="btn btn-secondary btn-sm" onclick="switchTab('geckos')">← Tất cả bé Gecko</button>
-          <span id="ovActiveHint" style="font-size:12px;font-weight:700;color:var(--muted);"></span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="ovActiveHint" style="font-size:12px;font-weight:700;color:var(--muted);"></span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="switchTab('photos')">📸 Ảnh</button>
+          </div>
         </div>
 
         <div class="ov-col-left">
@@ -1988,6 +2056,22 @@
         </div>
       </section>
 
+      <section id="tab-photos" class="tab-pane">
+        <div class="photo-toolbar">
+          <div class="photo-toolbar-left">
+            <h1 id="photosTabPetTitle" class="photo-toolbar-title">📸 Kho ảnh</h1>
+            <span id="photosCountBadge" class="avg-pill">0 ảnh</span>
+          </div>
+          <div class="photo-toolbar-right">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnPhotoSort" onclick="togglePhotoSortOrder()">↓ Mới nhất</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="pullPhotosFromCloud(false)">🔄 Làm mới</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openPhotoUploadModal()">+ Thêm ảnh</button>
+          </div>
+        </div>
+        <div id="photosConnBanner" class="photo-conn-banner"></div>
+        <div id="photosTimelineContainer"></div>
+      </section>
+
       <section id="tab-weight" class="tab-pane">
         <div class="card">
           <div class="card-title" style="margin-bottom:6px;">
@@ -2037,6 +2121,14 @@
         </div>
 
         <div class="card">
+          <div class="card-title">📸 Kho ảnh lưu trên PC (Tailscale HTTPS)</div>
+          <p style="font-size:13px; color:var(--muted); line-height:1.55; margin-top:0;">
+            Upload ảnh từ điện thoại lưu thẳng về ổ cứng PC (mặc định <code>H:\GeckoPhotos</code>). Firebase chỉ lưu thời gian chụp & ghi chú để đồng bộ giữa các máy.
+          </p>
+          <div id="photoServerSettingsBox"></div>
+        </div>
+
+        <div class="card">
           <div class="card-title">✨ Cấu hình Google Gemini AI</div>
           <p style="font-size:13px; color:var(--muted); line-height:1.55; margin-top:0;">
             Nhập mã <b>Gemini API Key</b> (tạo miễn phí tại Google AI Studio) để AI phân tích dữ liệu ăn uống, tăng trưởng và nhiệt độ chuồng của từng bé. Mã chỉ lưu cục bộ trong <code>localStorage</code> trên trình duyệt của bạn.
@@ -2074,7 +2166,13 @@
       <span class="nav-ico">
         <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
       </span>
-      <span>Ghi nhật ký</span>
+      <span>Ghi</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="photos" onclick="switchTab('photos')">
+      <span class="nav-ico">
+        <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"></rect><circle cx="12" cy="13" r="3.5"></circle><path d="M8 6l1.5-2h5L16 6"></path></svg>
+      </span>
+      <span>Ảnh</span>
     </button>
     <button type="button" class="nav-btn" data-tab="weight" onclick="switchTab('weight')">
       <span class="nav-ico">
@@ -2205,6 +2303,52 @@
 
       <button type="button" class="btn btn-ai" onclick="saveAiConfig()" style="margin-bottom:8px;">💾 Lưu API Key</button>
       <button type="button" id="btnRemoveAiKey" class="btn btn-danger" onclick="removeAiConfig()" style="display:none;">Xóa API Key khỏi trình duyệt</button>
+    </div>
+  </div>
+
+  <!-- Modal Thêm / Sửa Ảnh -->
+  <div id="photoUploadModal" class="modal-backdrop" onclick="if(event.target===this) closePhotoUploadModal()">
+    <div class="modal-sheet">
+      <div class="card-title">
+        <span id="photoUploadModalTitle">📸 Thêm ảnh mới</span>
+        <button type="button" class="modal-close-btn" onclick="closePhotoUploadModal()">✕</button>
+      </div>
+      <div class="form-group" id="photoFileInputWrap">
+        <label for="inpPhotoFile">Chọn ảnh từ máy / chụp ảnh *</label>
+        <input type="file" id="inpPhotoFile" accept="image/*" onchange="handlePhotoFileSelected(event)">
+      </div>
+      <img id="photoUploadPreview" class="photo-upload-preview" style="display:none;" alt="Xem trước ảnh">
+      <div id="photoUploadMetaInfo" style="font-size:12px;color:var(--muted);margin-bottom:10px;"></div>
+      <div class="form-group">
+        <label for="inpPhotoCapturedAt">Thời gian chụp *</label>
+        <input type="datetime-local" id="inpPhotoCapturedAt">
+      </div>
+      <div class="form-group">
+        <label for="inpPhotoNote">Ghi chú ngắn (tùy chọn)</label>
+        <input type="text" id="inpPhotoNote" placeholder="VD: Vừa lột xác, cân nặng 42g, mới về nhà...">
+      </div>
+      <button type="button" class="btn btn-primary" id="btnSavePhoto" onclick="submitPhotoUpload()">💾 Lưu ảnh lên PC</button>
+    </div>
+  </div>
+
+  <!-- Modal Xem Ảnh Đầy Đủ (Lightbox) -->
+  <div id="photoLightboxModal" class="modal-backdrop" onclick="if(event.target===this) closePhotoLightbox()">
+    <div class="modal-sheet lightbox-sheet">
+      <div class="card-title">
+        <span id="lbPhotoDate">--/--/---- --:--</span>
+        <button type="button" class="modal-close-btn" onclick="closePhotoLightbox()">✕</button>
+      </div>
+      <div class="lightbox-media-wrap">
+        <img id="lbPhotoImg" class="lightbox-img" style="display:none;" alt="Ảnh Gecko">
+        <div id="lbPhotoStatus" class="lightbox-status">⏳ Đang tải ảnh...</div>
+      </div>
+      <div id="lbPhotoNote" style="font-size:14px;font-weight:700;color:var(--text);"></div>
+      <div id="lbPhotoSub" style="font-size:12px;color:var(--muted);margin-top:3px;"></div>
+      <div class="lightbox-actions">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="editCurrentLightboxPhoto()">✏️ Sửa</button>
+        <button type="button" class="btn btn-blue btn-sm" onclick="downloadCurrentLightboxPhoto()">⬇️ Tải về</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="deleteCurrentLightboxPhoto()">🗑️ Xóa</button>
+      </div>
     </div>
   </div>
 
@@ -2998,6 +3142,7 @@
       if (!getEndpoint()) { openSyncModal(); return; }
       pullFromCloud(true);
       pullSensorsFromCloud(false);
+      pullPhotosFromCloud(true);
     }
 
     function openSyncModal() {
@@ -3028,6 +3173,7 @@
       closeSyncModal();
       await pullFromCloud(false);
       await pullSensorsFromCloud(false);
+      await pullPhotosFromCloud(true);
       showToast('Đã lưu cấu hình đồng bộ!', 'ok');
     }
 
@@ -3045,13 +3191,16 @@
         if (getEndpoint()) {
           pullFromCloud(false);
           pullSensorsFromCloud(false);
+          pullPhotosFromCloud(true);
         }
+        testPhotoRemoteConnection(false);
         fetchLocalWeather(false);
       }
     });
     setInterval(function () {
       if (document.visibilityState === 'visible' && getEndpoint()) {
         pullFromCloud(false);
+        pullPhotosFromCloud(true);
       }
     }, 15000);
     const SENSOR_AUTO_INTERVAL_MS = 20000;
@@ -3119,6 +3268,12 @@
 
       if (tabName === 'log' && !preserveEdit) {
         initLogForm();
+      }
+      if (tabName === 'photos') {
+        renderPhotosTab();
+      }
+      if (tabName === 'backup') {
+        refreshPhotoServerUI();
       }
       if (tabName === 'weight') {
         renderFeedingChart();
@@ -4341,6 +4496,7 @@
 
       renderFeedingChart();
       renderWeightChart();
+      renderPhotosTab();
     }
 
     /* ============================================================
@@ -4692,13 +4848,912 @@
       }
     }
 
+function isTauriApp() { return false; }
+function tauriInvoke() { return Promise.resolve(); }
+
+/* ============================================================
+   MODULE 6: KHO ẢNH THEO THỜI GIAN (LƯU TRÊN PC + METADATA FIREBASE)
+   Dùng chung cho cả PC Tauri (ổ H:\GeckoPhotos) và PWA (Tailscale HTTPS)
+   ============================================================ */
+const PHOTOS_META_CACHE_KEY = 'gecko_care_photos_meta_v1';
+const PHOTO_REMOTE_CFG_KEY = 'gecko_care_photo_remote_cfg_v1';
+
+let photosMetaMap = loadPhotosMetaCache(); // { [photoId]: meta }
+let photoBlobCache = new Map();            // key: `${id}:${variant}` -> objectURL
+let photoFetchInflight = new Map();        // key -> Promise<string|null>
+let photoSortOrder = 'desc';               // 'desc' | 'asc'
+let photoServerStatus = null;              // PC Tauri server status
+let photoRemoteCfg = loadPhotoRemoteCfg(); // PWA Tailscale URL & token
+let photoRemoteOnline = null;              // null | true | false
+let pendingPhotoUpload = null;             // { file, dataBase64, thumbBase64, mime, width, height, sizeBytes }
+let editingPhotoId = null;
+let lightboxPhotoId = null;
+
+function loadPhotosMetaCache() {
+  try {
+    const raw = localStorage.getItem(PHOTOS_META_CACHE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') return parsed;
+    }
+  } catch (e) {}
+  return {};
+}
+
+function savePhotosMetaCache() {
+  try {
+    localStorage.setItem(PHOTOS_META_CACHE_KEY, JSON.stringify(photosMetaMap));
+  } catch (e) {}
+}
+
+function loadPhotoRemoteCfg() {
+  try {
+    const raw = localStorage.getItem(PHOTO_REMOTE_CFG_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return { url: String(p.url || '').trim(), token: String(p.token || '').trim() };
+    }
+  } catch (e) {}
+  return { url: '', token: '' };
+}
+
+function savePhotoRemoteCfgStorage() {
+  try {
+    localStorage.setItem(PHOTO_REMOTE_CFG_KEY, JSON.stringify(photoRemoteCfg));
+  } catch (e) {}
+}
+
+function getPhotosEndpoint(photoId) {
+  if (!syncCfg.url || !syncCfg.code) return null;
+  const base = syncCfg.url.trim().replace(/\/+$/, '').replace(/\.json$/, '');
+  const cleanCode = syncCfg.code.trim().replace(/[^a-zA-Z0-9_-]/g, '_');
+  if (photoId) {
+    return base + '/photos/' + cleanCode + '/' + encodeURIComponent(photoId) + '.json';
+  }
+  return base + '/photos/' + cleanCode + '.json';
+}
+
+function generatePhotoId() {
+  const rand = Math.random().toString(36).slice(2, 8);
+  return 'img_' + Date.now() + '_' + rand;
+}
+
+function toLocalDatetimeInputValue(dateObj) {
+  const d = dateObj instanceof Date && !isNaN(dateObj.getTime()) ? dateObj : new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  return y + '-' + m + '-' + day + 'T' + hh + ':' + mm;
+}
+
+function formatPhotoDateTime(capturedAt) {
+  if (!capturedAt) return '--/--/---- --:--';
+  const m = String(capturedAt).match(/^(\d{4})-(\d{2})-(\d{2})T?(\d{2})?:?(\d{2})?/);
+  if (!m) return String(capturedAt);
+  const datePart = m[3] + '/' + m[2] + '/' + m[1];
+  const timePart = (m[4] && m[5]) ? (' • ' + m[4] + ':' + m[5]) : '';
+  return datePart + timePart;
+}
+
+function formatPhotoMonthLabel(capturedAt) {
+  const m = String(capturedAt || '').match(/^(\d{4})-(\d{2})/);
+  if (!m) return 'Không rõ thời gian';
+  return 'Tháng ' + m[2] + '/' + m[1];
+}
+
+function formatBytesShort(bytes) {
+  if (!bytes || bytes <= 0) return '';
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + ' KB';
+  return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+}
+
+function getNormalizedRemoteUrl() {
+  const u = (photoRemoteCfg.url || '').trim().replace(/\/+$/, '');
+  return u;
+}
+
+/* --- ĐỒNG BỘ METADATA ẢNH VỚI FIREBASE (/photos/{code}.json) --- */
+async function pullPhotosFromCloud(silent) {
+  const endpoint = getPhotosEndpoint();
+  if (!endpoint) return;
+  try {
+    const res = await fetch(endpoint);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    photosMetaMap = (data && typeof data === 'object') ? data : {};
+    savePhotosMetaCache();
+    renderPhotosTab();
+    if (!silent) showToast('Đã tải danh sách ảnh mới nhất!', 'ok');
+  } catch (e) {
+    if (!silent) showToast('Không thể tải metadata ảnh từ Firebase.', 'err');
+  }
+}
+
+async function putPhotoMetaToCloud(meta) {
+  const endpoint = getPhotosEndpoint(meta.id);
+  if (!endpoint) return false;
+  const res = await fetch(endpoint, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(meta)
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return true;
+}
+
+async function deletePhotoMetaFromCloud(photoId) {
+  const endpoint = getPhotosEndpoint(photoId);
+  if (!endpoint) return false;
+  const res = await fetch(endpoint, { method: 'DELETE' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return true;
+}
+
+/* --- CÀI ĐẶT SERVER ẢNH TRÊN PC (TAURI) --- */
+async function refreshPhotoServerUI() {
+  const box = document.getElementById('photoServerSettingsBox');
+  if (!box) return;
+
+  if (isTauriApp()) {
+    try {
+      photoServerStatus = await tauriInvoke('get_photo_server_status', {});
+    } catch (e) {
+      photoServerStatus = null;
+    }
+    if (!photoServerStatus) {
+      box.innerHTML = '<div class="hint-box">Không đọc được trạng thái Photo Server trên PC.</div>';
+      return;
+    }
+    const st = photoServerStatus;
+    const statusPill = st.running
+      ? '<span class="photo-status-pill ok">🟢 Đang chạy (' + escapeHTML(st.bindAddr) + ')</span>'
+      : '<span class="photo-status-pill off">🔴 Đang tắt</span>';
+    const drivePill = st.storageAvailable
+      ? '<span class="photo-status-pill ok">💾 Ổ lưu sẵn sàng (' + st.photoCount + ' ảnh)</span>'
+      : '<span class="photo-status-pill err">⚠️ Chưa thấy thư mục/ổ đĩa</span>';
+    const errLine = st.lastError
+      ? '<div class="hint-box" style="border-color:#FCA5A5;background:#FEF2F2;color:#991B1B;margin-top:8px;">' + escapeHTML(st.lastError) + '</div>'
+      : '';
+    const tsCmd = 'tailscale serve --bg http://127.0.0.1:' + st.port;
+
+    box.innerHTML =
+      '<div class="photo-status-row">' + statusPill + drivePill + '</div>' +
+      errLine +
+      '<div class="form-group" style="margin-top:10px;">' +
+        '<label for="inpPhotoStorageDir">Thư mục lưu ảnh gốc trên PC</label>' +
+        '<div style="display:flex;gap:6px;">' +
+          '<input type="text" id="inpPhotoStorageDir" value="' + escapeHTML(st.storageDir) + '" placeholder="H:\\GeckoPhotos">' +
+          '<button type="button" class="btn btn-secondary btn-sm" style="width:auto;white-space:nowrap;" onclick="openPhotoFolderOnPC()">📂 Mở</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="form-row-2">' +
+        '<div class="form-group">' +
+          '<label for="inpPhotoServerPort">Cổng cục bộ</label>' +
+          '<input type="number" id="inpPhotoServerPort" min="1024" max="65535" value="' + st.port + '">' +
+        '</div>' +
+        '<div class="form-group" style="display:flex;flex-direction:column;justify-content:flex-end;">' +
+          '<label class="photo-chk-lbl"><input type="checkbox" id="chkPhotoServerEnabled"' + (st.enabled ? ' checked' : '') + '> Bật server nhận ảnh từ ĐT</label>' +
+          '<label class="photo-chk-lbl" style="margin-top:4px;"><input type="checkbox" id="chkPhotoBindAll"' + (st.bindAll ? ' checked' : '') + '> Mở LAN (0.0.0.0)</label>' +
+        '</div>' +
+      '</div>' +
+      '<div class="form-group">' +
+        '<label for="inpPhotoTokenView">Token bảo mật (dán vào app PWA trên điện thoại)</label>' +
+        '<div style="display:flex;gap:6px;">' +
+          '<input type="text" id="inpPhotoTokenView" value="' + escapeHTML(st.token) + '" readonly style="font-family:monospace;font-size:12px;">' +
+          '<button type="button" class="btn btn-secondary btn-sm" style="width:auto;white-space:nowrap;" onclick="copyPhotoToken()">📋 Copy</button>' +
+          '<button type="button" class="btn btn-secondary btn-sm" style="width:auto;white-space:nowrap;" onclick="regenPhotoToken()" title="Tạo token mới">🔄</button>' +
+        '</div>' +
+      '</div>' +
+      '<button type="button" class="btn btn-primary" onclick="savePhotoServerSettingsPC()" style="margin-bottom:10px;">💾 Lưu cấu hình Photo Server</button>' +
+      '<div class="hint-box">' +
+        '<b>🔗 Kết nối HTTPS riêng tư từ iPhone qua Tailscale:</b><br>' +
+        '1. Cài <b>Tailscale</b> trên cả PC & iPhone, đăng nhập cùng 1 tài khoản.<br>' +
+        '2. Mở PowerShell trên PC và chạy:<br>' +
+        '<code class="photo-cmd-code">' + escapeHTML(tsCmd) + '</code> ' +
+        '<button type="button" class="btn-inline-copy" onclick="copyTextQuick(\'' + escapeHTML(tsCmd) + '\', \'Đã copy lệnh Tailscale!\')">Copy</button><br>' +
+        '3. Lấy URL <code>https://ten-pc.tailxxxx.ts.net</code> rồi dán cùng <b>Token</b> vào mục <b>Kho ảnh PC</b> trên PWA điện thoại.' +
+      '</div>';
+    return;
+  }
+
+  // PWA mode
+  const connText = photoRemoteOnline === true
+    ? '<span class="photo-status-pill ok">🟢 Đã kết nối PC</span>'
+    : (photoRemoteOnline === false ? '<span class="photo-status-pill err">🔴 PC đang tắt hoặc sai URL/Token</span>' : '<span class="photo-status-pill off">⚪ Chưa kiểm tra kết nối</span>');
+
+  box.innerHTML =
+    '<div class="photo-status-row">' + connText + '</div>' +
+    '<div class="form-group" style="margin-top:10px;">' +
+      '<label for="inpRemotePhotoUrl">URL Tailscale HTTPS của PC *</label>' +
+      '<input type="url" id="inpRemotePhotoUrl" value="' + escapeHTML(photoRemoteCfg.url) + '" placeholder="https://ten-pc.tailxxxx.ts.net">' +
+    '</div>' +
+    '<div class="form-group">' +
+      '<label for="inpRemotePhotoToken">Token bảo mật (copy từ app PC) *</label>' +
+      '<input type="password" id="inpRemotePhotoToken" value="' + escapeHTML(photoRemoteCfg.token) + '" placeholder="Dán token 48 ký tự từ app PC" autocomplete="off">' +
+    '</div>' +
+    '<div class="btn-row-2" style="margin-bottom:10px;">' +
+      '<button type="button" class="btn btn-blue" onclick="savePhotoRemoteSettingsPWA()">💾 Lưu cấu hình</button>' +
+      '<button type="button" class="btn btn-secondary" onclick="testPhotoRemoteConnection(true)">🔌 Kiểm tra PC</button>' +
+    '</div>' +
+    '<div class="hint-box">' +
+      '🔒 <b>Riêng tư:</b> URL và Token chỉ lưu cục bộ trong <code>localStorage</code> trên máy này, không đẩy lên GitHub hay Firebase.<br>' +
+      '💡 Hãy bật <b>Tailscale</b> trên điện thoại và đảm bảo PC đang mở ứng dụng Gecko Care.' +
+    '</div>';
+}
+
+async function savePhotoServerSettingsPC() {
+  if (!isTauriApp()) return;
+  const dir = (document.getElementById('inpPhotoStorageDir').value || '').trim();
+  const port = parseInt(document.getElementById('inpPhotoServerPort').value, 10) || 48271;
+  const enabled = Boolean(document.getElementById('chkPhotoServerEnabled').checked);
+  const bindAll = Boolean(document.getElementById('chkPhotoBindAll').checked);
+  try {
+    photoServerStatus = await tauriInvoke('save_photo_server_config', {
+      enabled: enabled,
+      storageDir: dir,
+      bindAll: bindAll,
+      port: port
+    });
+    photoBlobCache.clear();
+    refreshPhotoServerUI();
+    renderPhotosTab();
+    showToast('Đã lưu cấu hình Photo Server!', 'ok');
+  } catch (e) {
+    showToast('Lỗi lưu cấu hình: ' + (e && e.message ? e.message : e), 'err');
+  }
+}
+
+async function regenPhotoToken() {
+  if (!isTauriApp()) return;
+  if (!confirm('Tạo token mới? Bạn sẽ cần dán lại token mới vào PWA trên điện thoại.')) return;
+  try {
+    photoServerStatus = await tauriInvoke('regenerate_photo_token', {});
+    refreshPhotoServerUI();
+    showToast('Đã tạo token bảo mật mới!', 'ok');
+  } catch (e) {
+    showToast('Lỗi tạo token mới', 'err');
+  }
+}
+
+async function openPhotoFolderOnPC() {
+  if (!isTauriApp()) return;
+  try {
+    await tauriInvoke('open_photo_folder', {});
+  } catch (e) {
+    showToast('Không mở được thư mục: ' + (e && e.message ? e.message : e), 'err');
+  }
+}
+
+function copyTextQuick(text, msg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () {
+      showToast(msg || 'Đã copy!', 'ok');
+    }).catch(function () {
+      showToast('Không copy tự động được, hãy bôi đen và copy.', 'err');
+    });
+  } else {
+    showToast('Hãy bôi đen và copy thủ công.', 'err');
+  }
+}
+
+function copyPhotoToken() {
+  const inp = document.getElementById('inpPhotoTokenView');
+  if (inp && inp.value) copyTextQuick(inp.value, 'Đã copy token bảo mật!');
+}
+
+async function savePhotoRemoteSettingsPWA() {
+  const url = (document.getElementById('inpRemotePhotoUrl').value || '').trim().replace(/\/+$/, '');
+  const token = (document.getElementById('inpRemotePhotoToken').value || '').trim();
+  if (!url || !/^https?:\/\//i.test(url)) {
+    showToast('Nhập đúng URL Tailscale (bắt đầu bằng https://)', 'err');
+    return;
+  }
+  if (!token) {
+    showToast('Vui lòng nhập Token bảo mật từ app PC!', 'err');
+    return;
+  }
+  photoRemoteCfg = { url: url, token: token };
+  savePhotoRemoteCfgStorage();
+  photoBlobCache.clear();
+  showToast('Đã lưu cấu hình kho ảnh PC!', 'ok');
+  await testPhotoRemoteConnection(true);
+}
+
+async function testPhotoRemoteConnection(showFeedback) {
+  if (isTauriApp()) return true;
+  const base = getNormalizedRemoteUrl();
+  if (!base || !photoRemoteCfg.token) {
+    photoRemoteOnline = false;
+    refreshPhotoServerUI();
+    updatePhotosBannerUI();
+    if (showFeedback) showToast('Chưa cấu hình URL Tailscale hoặc Token!', 'err');
+    return false;
+  }
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(function () { controller.abort(); }, 6000);
+    const res = await fetch(base + '/api/health', {
+      method: 'GET',
+      headers: { 'Authorization': 'Bearer ' + photoRemoteCfg.token },
+      signal: controller.signal
+    });
+    clearTimeout(timer);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const info = await res.json();
+    photoRemoteOnline = Boolean(info && info.ok);
+    refreshPhotoServerUI();
+    updatePhotosBannerUI();
+    if (photoRemoteOnline) {
+      if (showFeedback) showToast('Đã kết nối PC! Hiện có ' + (info.photoCount || 0) + ' ảnh trên ' + (info.storageDir || 'PC'), 'ok');
+      renderPhotosTab();
+    } else if (showFeedback) {
+      showToast('PC phản hồi nhưng không hợp lệ.', 'err');
+    }
+    return photoRemoteOnline;
+  } catch (e) {
+    photoRemoteOnline = false;
+    refreshPhotoServerUI();
+    updatePhotosBannerUI();
+    if (showFeedback) showToast('Không kết nối được PC. Kiểm tra PC đã bật app, Tailscale và đúng URL/Token.', 'err');
+    return false;
+  }
+}
+
+/* --- NÉN ẢNH & TẠO THUMBNAIL TRONG TRÌNH DUYỆT --- */
+function loadImageFromFile(file) {
+  return new Promise(function (resolve, reject) {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = function () {
+      URL.revokeObjectURL(url);
+      resolve(img);
+    };
+    img.onerror = function () {
+      URL.revokeObjectURL(url);
+      reject(new Error('Không đọc được định dạng ảnh này'));
+    };
+    img.src = url;
+  });
+}
+
+function renderResizedJpeg(img, maxSide, quality) {
+  const srcW = img.naturalWidth || img.width;
+  const srcH = img.naturalHeight || img.height;
+  let w = srcW;
+  let h = srcH;
+  if (Math.max(srcW, srcH) > maxSide) {
+    if (srcW >= srcH) {
+      w = maxSide;
+      h = Math.round((srcH * maxSide) / srcW);
+    } else {
+      h = maxSide;
+      w = Math.round((srcW * maxSide) / srcH);
+    }
+  }
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, w, h);
+  ctx.drawImage(img, 0, 0, w, h);
+  const dataUrl = canvas.toDataURL('image/jpeg', quality);
+  const b64 = dataUrl.split(',')[1] || '';
+  const approxBytes = Math.round((b64.length * 3) / 4);
+  return { base64: b64, dataUrl: dataUrl, width: w, height: h, bytes: approxBytes };
+}
+
+/* --- MODAL THÊM / SỬA ẢNH --- */
+function openPhotoUploadModal(editId) {
+  const pet = getActivePet();
+  if (!pet) {
+    showToast('Hãy chọn một bé Gecko trước!', 'err');
+    return;
+  }
+  editingPhotoId = editId || null;
+  pendingPhotoUpload = null;
+
+  const titleEl = document.getElementById('photoUploadModalTitle');
+  const fileWrap = document.getElementById('photoFileInputWrap');
+  const fileInp = document.getElementById('inpPhotoFile');
+  const prevImg = document.getElementById('photoUploadPreview');
+  const metaInfo = document.getElementById('photoUploadMetaInfo');
+  const dtInp = document.getElementById('inpPhotoCapturedAt');
+  const noteInp = document.getElementById('inpPhotoNote');
+  const saveBtn = document.getElementById('btnSavePhoto');
+
+  if (fileInp) fileInp.value = '';
+  if (prevImg) { prevImg.style.display = 'none'; prevImg.src = ''; }
+  if (metaInfo) metaInfo.textContent = '';
+
+  if (editingPhotoId && photosMetaMap[editingPhotoId]) {
+    const existing = photosMetaMap[editingPhotoId];
+    if (titleEl) titleEl.textContent = '✏️ Sửa thời gian & ghi chú ảnh';
+    if (fileWrap) fileWrap.style.display = 'none';
+    if (dtInp) dtInp.value = existing.capturedAt || toLocalDatetimeInputValue(new Date());
+    if (noteInp) noteInp.value = existing.note || '';
+    if (saveBtn) saveBtn.textContent = '💾 Cập nhật thông tin';
+    fetchPhotoBlobUrl(editingPhotoId, 'thumb').then(function (u) {
+      if (u && prevImg) { prevImg.src = u; prevImg.style.display = 'block'; }
+    });
+  } else {
+    if (titleEl) titleEl.textContent = '📸 Thêm ảnh cho ' + pet.name;
+    if (fileWrap) fileWrap.style.display = 'block';
+    if (dtInp) dtInp.value = toLocalDatetimeInputValue(new Date());
+    if (noteInp) noteInp.value = '';
+    if (saveBtn) saveBtn.textContent = '💾 Lưu ảnh lên PC';
+  }
+
+  const modal = document.getElementById('photoUploadModal');
+  if (modal) modal.classList.add('open');
+}
+
+function closePhotoUploadModal() {
+  const modal = document.getElementById('photoUploadModal');
+  if (modal) modal.classList.remove('open');
+  pendingPhotoUpload = null;
+  editingPhotoId = null;
+}
+
+async function handlePhotoFileSelected(event) {
+  const file = event.target && event.target.files && event.target.files[0];
+  if (!file) return;
+  const prevImg = document.getElementById('photoUploadPreview');
+  const metaInfo = document.getElementById('photoUploadMetaInfo');
+  const dtInp = document.getElementById('inpPhotoCapturedAt');
+
+  if (metaInfo) metaInfo.textContent = '⏳ Đang nén ảnh và tạo thumbnail...';
+  try {
+    const img = await loadImageFromFile(file);
+    const full = renderResizedJpeg(img, 1600, 0.85);
+    const thumb = renderResizedJpeg(img, 420, 0.78);
+
+    pendingPhotoUpload = {
+      mime: 'image/jpeg',
+      dataBase64: full.base64,
+      thumbBase64: thumb.base64,
+      width: full.width,
+      height: full.height,
+      sizeBytes: full.bytes
+    };
+
+    if (prevImg) {
+      prevImg.src = full.dataUrl;
+      prevImg.style.display = 'block';
+    }
+    if (metaInfo) {
+      metaInfo.textContent = '✅ Sẵn sàng: ' + full.width + '×' + full.height + ' px (~' + formatBytesShort(full.bytes) + ') • Thumbnail ~' + formatBytesShort(thumb.bytes);
+    }
+    if (dtInp && file.lastModified) {
+      dtInp.value = toLocalDatetimeInputValue(new Date(file.lastModified));
+    }
+  } catch (err) {
+    pendingPhotoUpload = null;
+    if (metaInfo) metaInfo.textContent = '⚠️ ' + (err.message || 'Không xử lý được ảnh');
+    showToast('Không xử lý được ảnh đã chọn', 'err');
+  }
+}
+
+async function submitPhotoUpload() {
+  const pet = getActivePet();
+  if (!pet) return;
+  const dtVal = (document.getElementById('inpPhotoCapturedAt').value || '').trim() || toLocalDatetimeInputValue(new Date());
+  const noteVal = (document.getElementById('inpPhotoNote').value || '').trim();
+  const saveBtn = document.getElementById('btnSavePhoto');
+
+  // Chế độ chỉnh sửa thời gian / ghi chú
+  if (editingPhotoId && photosMetaMap[editingPhotoId]) {
+    const updated = Object.assign({}, photosMetaMap[editingPhotoId], {
+      capturedAt: dtVal,
+      note: noteVal
+    });
+    if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = '⏳ Đang lưu...'; }
+    try {
+      photosMetaMap[updated.id] = updated;
+      savePhotosMetaCache();
+      if (getPhotosEndpoint()) {
+        await putPhotoMetaToCloud(updated);
+      }
+      closePhotoUploadModal();
+      renderPhotosTab();
+      if (lightboxPhotoId === updated.id) openPhotoLightbox(updated.id);
+      showToast('Đã cập nhật thời gian & ghi chú!', 'ok');
+    } catch (e) {
+      showToast('Không lưu được metadata lên Firebase!', 'err');
+    } finally {
+      if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = '💾 Cập nhật thông tin'; }
+    }
+    return;
+  }
+
+  // Chế độ tải ảnh mới
+  if (!pendingPhotoUpload) {
+    showToast('Hãy chọn một tấm ảnh trước!', 'err');
+    return;
+  }
+
+  if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = '⏳ Đang gửi lên PC...'; }
+  const photoId = generatePhotoId();
+
+  try {
+    let savedInfo = null;
+    if (isTauriApp()) {
+      savedInfo = await tauriInvoke('save_local_photo', {
+        id: photoId,
+        petName: pet.name,
+        capturedAt: dtVal,
+        mime: pendingPhotoUpload.mime,
+        dataBase64: pendingPhotoUpload.dataBase64,
+        thumbBase64: pendingPhotoUpload.thumbBase64
+      });
+    } else {
+      const base = getNormalizedRemoteUrl();
+      if (!base || !photoRemoteCfg.token) {
+        throw new Error('Hãy cấu hình URL Tailscale & Token ở mục Đồng bộ trước!');
+      }
+      const res = await fetch(base + '/api/photos', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + photoRemoteCfg.token
+        },
+        body: JSON.stringify({
+          id: photoId,
+          petName: pet.name,
+          capturedAt: dtVal,
+          mime: pendingPhotoUpload.mime,
+          dataBase64: pendingPhotoUpload.dataBase64,
+          thumbBase64: pendingPhotoUpload.thumbBase64
+        })
+      });
+      const json = await res.json().catch(function () { return {}; });
+      if (!res.ok || !json.ok) {
+        throw new Error(json.error || ('Lỗi kết nối PC (HTTP ' + res.status + ')'));
+      }
+      savedInfo = json;
+      photoRemoteOnline = true;
+    }
+
+    const meta = {
+      id: photoId,
+      petId: pet.id,
+      petName: pet.name,
+      capturedAt: dtVal,
+      note: noteVal,
+      relPath: savedInfo.relPath || '',
+      thumbPath: savedInfo.thumbPath || '',
+      mime: savedInfo.mime || pendingPhotoUpload.mime,
+      width: pendingPhotoUpload.width,
+      height: pendingPhotoUpload.height,
+      sizeBytes: savedInfo.sizeBytes || pendingPhotoUpload.sizeBytes,
+      uploadedFrom: isTauriApp() ? 'pc' : 'mobile',
+      createdAt: Date.now()
+    };
+
+    photosMetaMap[photoId] = meta;
+    savePhotosMetaCache();
+
+    // Lưu metadata lên Firebase để thiết bị kia thấy ngay
+    if (getPhotosEndpoint()) {
+      await putPhotoMetaToCloud(meta);
+    }
+
+    // Cache sẵn preview vào bộ nhớ để hiển thị tức thì
+    const thumbDataUrl = 'data:image/jpeg;base64,' + pendingPhotoUpload.thumbBase64;
+    const fullDataUrl = 'data:' + meta.mime + ';base64,' + pendingPhotoUpload.dataBase64;
+    photoBlobCache.set(photoId + ':thumb', thumbDataUrl);
+    photoBlobCache.set(photoId + ':full', fullDataUrl);
+
+    closePhotoUploadModal();
+    renderPhotosTab();
+    if (isTauriApp()) refreshPhotoServerUI();
+    showToast('Đã lưu ảnh lên ổ cứng PC!', 'ok');
+  } catch (e) {
+    showToast('Lỗi lưu ảnh: ' + (e && e.message ? e.message : e), 'err');
+  } finally {
+    if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = '💾 Lưu ảnh lên PC'; }
+  }
+}
+
+/* --- TẢI ẢNH TỪ PC (IPC HOẶC HTTP + BEARER TOKEN) --- */
+function base64ToObjectUrl(base64, mime) {
+  const binStr = atob(base64);
+  const len = binStr.length;
+  const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) bytes[i] = binStr.charCodeAt(i);
+  const blob = new Blob([bytes], { type: mime || 'image/jpeg' });
+  return URL.createObjectURL(blob);
+}
+
+function fetchPhotoBlobUrl(photoId, variant) {
+  const v = variant === 'full' ? 'full' : 'thumb';
+  const key = photoId + ':' + v;
+  if (photoBlobCache.has(key)) return Promise.resolve(photoBlobCache.get(key));
+  if (photoFetchInflight.has(key)) return photoFetchInflight.get(key);
+
+  const task = (async function () {
+    try {
+      if (isTauriApp()) {
+        const res = await tauriInvoke('read_local_photo', { id: photoId, variant: v });
+        if (res && res.dataBase64) {
+          const objUrl = base64ToObjectUrl(res.dataBase64, res.mime);
+          photoBlobCache.set(key, objUrl);
+          return objUrl;
+        }
+        return null;
+      }
+
+      const base = getNormalizedRemoteUrl();
+      if (!base || !photoRemoteCfg.token) return null;
+      const res = await fetch(base + '/api/photos/' + encodeURIComponent(photoId) + '?variant=' + v, {
+        method: 'GET',
+        headers: { 'Authorization': 'Bearer ' + photoRemoteCfg.token }
+      });
+      if (!res.ok) return null;
+      const blob = await res.blob();
+      const objUrl = URL.createObjectURL(blob);
+      photoBlobCache.set(key, objUrl);
+      photoRemoteOnline = true;
+      return objUrl;
+    } catch (e) {
+      return null;
+    } finally {
+      photoFetchInflight.delete(key);
+    }
+  })();
+
+  photoFetchInflight.set(key, task);
+  return task;
+}
+
+/* --- LIGHTBOX XEM ẢNH ĐẦY ĐỦ --- */
+async function openPhotoLightbox(photoId) {
+  const meta = photosMetaMap[photoId];
+  if (!meta) return;
+  lightboxPhotoId = photoId;
+  const modal = document.getElementById('photoLightboxModal');
+  const imgEl = document.getElementById('lbPhotoImg');
+  const statusEl = document.getElementById('lbPhotoStatus');
+  const dateEl = document.getElementById('lbPhotoDate');
+  const noteEl = document.getElementById('lbPhotoNote');
+  const subEl = document.getElementById('lbPhotoSub');
+
+  if (dateEl) dateEl.textContent = formatPhotoDateTime(meta.capturedAt);
+  if (noteEl) noteEl.textContent = meta.note || 'Chưa có ghi chú';
+  const fromLbl = meta.uploadedFrom === 'mobile' ? '📱 Điện thoại' : '💻 PC';
+  if (subEl) subEl.textContent = 'Bé ' + (meta.petName || '') + ' • ' + fromLbl + (meta.sizeBytes ? ' • ' + formatBytesShort(meta.sizeBytes) : '');
+
+  if (imgEl) { imgEl.style.display = 'none'; imgEl.src = ''; }
+  if (statusEl) { statusEl.style.display = 'block'; statusEl.textContent = '⏳ Đang tải ảnh gốc từ PC...'; }
+  if (modal) modal.classList.add('open');
+
+  // Show thumb first if cached, then upgrade to full
+  const thumbCached = photoBlobCache.get(photoId + ':thumb');
+  if (thumbCached && imgEl) {
+    imgEl.src = thumbCached;
+    imgEl.style.display = 'block';
+    if (statusEl) statusEl.style.display = 'none';
+  }
+
+  const fullUrl = await fetchPhotoBlobUrl(photoId, 'full');
+  if (lightboxPhotoId !== photoId) return;
+  if (fullUrl && imgEl) {
+    imgEl.src = fullUrl;
+    imgEl.style.display = 'block';
+    if (statusEl) statusEl.style.display = 'none';
+  } else if (!thumbCached && statusEl) {
+    statusEl.textContent = '📴 Không tải được ảnh từ PC (kiểm tra PC đang bật app & Tailscale).';
+  }
+}
+
+function closePhotoLightbox() {
+  lightboxPhotoId = null;
+  const modal = document.getElementById('photoLightboxModal');
+  if (modal) modal.classList.remove('open');
+}
+
+function editCurrentLightboxPhoto() {
+  if (!lightboxPhotoId) return;
+  const id = lightboxPhotoId;
+  closePhotoLightbox();
+  openPhotoUploadModal(id);
+}
+
+async function downloadCurrentLightboxPhoto() {
+  if (!lightboxPhotoId) return;
+  const meta = photosMetaMap[lightboxPhotoId];
+  const url = await fetchPhotoBlobUrl(lightboxPhotoId, 'full');
+  if (!url || !meta) {
+    showToast('Chưa tải được ảnh từ PC để lưu về máy.', 'err');
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = (meta.petName || 'gecko') + '_' + (meta.capturedAt || meta.id).replace(/[^0-9A-Za-z_-]/g, '-') + '.jpg';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+async function deleteCurrentLightboxPhoto() {
+  if (!lightboxPhotoId) return;
+  const id = lightboxPhotoId;
+  if (!confirm('Xóa tấm ảnh này khỏi cả ổ cứng PC và danh sách Firebase?')) return;
+
+  try {
+    if (isTauriApp()) {
+      await tauriInvoke('delete_local_photo', { id: id });
+    } else {
+      const base = getNormalizedRemoteUrl();
+      if (base && photoRemoteCfg.token) {
+        const res = await fetch(base + '/api/photos/' + encodeURIComponent(id), {
+          method: 'DELETE',
+          headers: { 'Authorization': 'Bearer ' + photoRemoteCfg.token }
+        });
+        if (!res.ok) throw new Error('PC từ chối xóa (HTTP ' + res.status + ')');
+      } else {
+        throw new Error('Chưa kết nối PC để xóa file ảnh gốc.');
+      }
+    }
+    delete photosMetaMap[id];
+    savePhotosMetaCache();
+    photoBlobCache.delete(id + ':thumb');
+    photoBlobCache.delete(id + ':full');
+    if (getPhotosEndpoint()) {
+      await deletePhotoMetaFromCloud(id);
+    }
+    closePhotoLightbox();
+    renderPhotosTab();
+    if (isTauriApp()) refreshPhotoServerUI();
+    showToast('Đã xóa ảnh!', 'ok');
+  } catch (e) {
+    showToast('Lỗi xóa ảnh: ' + (e && e.message ? e.message : e), 'err');
+  }
+}
+
+/* --- HIỂN THỊ TIMELINE ẢNH --- */
+function togglePhotoSortOrder() {
+  photoSortOrder = photoSortOrder === 'desc' ? 'asc' : 'desc';
+  renderPhotosTab();
+}
+
+function updatePhotosBannerUI() {
+  const banner = document.getElementById('photosConnBanner');
+  if (!banner) return;
+  if (isTauriApp()) {
+    const dir = (photoServerStatus && photoServerStatus.storageDir) || 'H:\\GeckoPhotos';
+    const ok = photoServerStatus ? photoServerStatus.storageAvailable : true;
+    banner.className = 'photo-conn-banner ' + (ok ? 'ok' : 'err');
+    banner.innerHTML = ok
+      ? '<span>💾 Đang lưu trực tiếp tại <code>' + escapeHTML(dir) + '</code></span><button type="button" class="btn-inline-copy" onclick="openPhotoFolderOnPC()">Mở thư mục</button>'
+      : '<span>⚠️ Chưa tìm thấy ổ đĩa <code>' + escapeHTML(dir) + '</code></span><button type="button" class="btn-inline-copy" onclick="switchTab(\'backup\')">Cài đặt</button>';
+  } else {
+    const hasCfg = Boolean(getNormalizedRemoteUrl() && photoRemoteCfg.token);
+    if (!hasCfg) {
+      banner.className = 'photo-conn-banner warn';
+      banner.innerHTML = '<span>⚙️ Chưa cài đặt URL Tailscale & Token của PC</span><button type="button" class="btn-inline-copy" onclick="switchTab(\'backup\')">Cài đặt ngay</button>';
+    } else if (photoRemoteOnline === true) {
+      banner.className = 'photo-conn-banner ok';
+      banner.innerHTML = '<span>🟢 Đã kết nối kho ảnh PC qua Tailscale</span><button type="button" class="btn-inline-copy" onclick="testPhotoRemoteConnection(true)">Kiểm tra</button>';
+    } else if (photoRemoteOnline === false) {
+      banner.className = 'photo-conn-banner err';
+      banner.innerHTML = '<span>🔴 PC đang tắt hoặc mất kết nối Tailscale (vẫn xem được thời gian/ghi chú)</span><button type="button" class="btn-inline-copy" onclick="testPhotoRemoteConnection(true)">Thử lại</button>';
+    } else {
+      banner.className = 'photo-conn-banner';
+      banner.innerHTML = '<span>🔄 Đang kiểm tra kết nối kho ảnh PC...</span><button type="button" class="btn-inline-copy" onclick="testPhotoRemoteConnection(true)">Kiểm tra</button>';
+    }
+  }
+}
+
+function getPetPhotosSorted(petId) {
+  const list = Object.values(photosMetaMap).filter(function (m) {
+    return m && m.id && m.petId === petId;
+  });
+  list.sort(function (a, b) {
+    const ka = (a.capturedAt || '') + '_' + (a.createdAt || 0);
+    const kb = (b.capturedAt || '') + '_' + (b.createdAt || 0);
+    return photoSortOrder === 'desc' ? kb.localeCompare(ka) : ka.localeCompare(kb);
+  });
+  return list;
+}
+
+function renderPhotosTab() {
+  const pet = getActivePet();
+  const titleEl = document.getElementById('photosTabPetTitle');
+  const countEl = document.getElementById('photosCountBadge');
+  const sortBtn = document.getElementById('btnPhotoSort');
+  const wrap = document.getElementById('photosTimelineContainer');
+  updatePhotosBannerUI();
+
+  if (!pet || !wrap) return;
+  const photos = getPetPhotosSorted(pet.id);
+  if (titleEl) titleEl.textContent = '📸 Khoảnh khắc của ' + pet.name;
+  if (countEl) countEl.textContent = photos.length + ' ảnh';
+  if (sortBtn) sortBtn.textContent = photoSortOrder === 'desc' ? '↓ Mới nhất' : '↑ Cũ nhất';
+
+  if (!photos.length) {
+    wrap.innerHTML =
+      '<div class="card" style="text-align:center;padding:34px 18px;">' +
+        '<div style="font-size:38px;margin-bottom:8px;">📷</div>' +
+        '<div style="font-weight:800;font-size:15px;margin-bottom:6px;">Chưa có ảnh nào của ' + escapeHTML(pet.name) + '</div>' +
+        '<div style="font-size:13px;color:var(--muted);margin-bottom:14px;">Lưu lại quá trình lớn lên của bé kèm đúng thời gian chụp — ảnh gốc lưu gọn trên ổ cứng PC!</div>' +
+        '<button type="button" class="btn btn-primary" style="max-width:240px;margin:0 auto;" onclick="openPhotoUploadModal()">📸 Thêm ảnh đầu tiên</button>' +
+      '</div>';
+    return;
+  }
+
+  // Group by Month/Year
+  const groups = [];
+  const groupMap = {};
+  photos.forEach(function (m) {
+    const label = formatPhotoMonthLabel(m.capturedAt);
+    if (!groupMap[label]) {
+      groupMap[label] = { label: label, items: [] };
+      groups.push(groupMap[label]);
+    }
+    groupMap[label].items.push(m);
+  });
+
+  wrap.innerHTML = groups.map(function (g) {
+    const cardsHTML = g.items.map(function (m) {
+      const cachedUrl = photoBlobCache.get(m.id + ':thumb');
+      const imgHTML = cachedUrl
+        ? '<img class="photo-card-img" data-photo-id="' + escapeHTML(m.id) + '" src="' + cachedUrl + '" alt="' + escapeHTML(m.note || m.petName) + '">'
+        : '<div class="photo-card-placeholder" data-photo-ph="' + escapeHTML(m.id) + '">🦎<span>Đang tải...</span></div>';
+      const noteHTML = m.note ? '<div class="photo-card-note">' + escapeHTML(m.note) + '</div>' : '';
+      return (
+        '<div class="photo-card" onclick="openPhotoLightbox(\'' + escapeHTML(m.id) + '\')">' +
+          '<div class="photo-card-media">' + imgHTML + '</div>' +
+          '<div class="photo-card-body">' +
+            '<div class="photo-card-time">' + escapeHTML(formatPhotoDateTime(m.capturedAt)) + '</div>' +
+            noteHTML +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    return (
+      '<div class="photo-month-group">' +
+        '<div class="photo-month-head"><span>📅 ' + escapeHTML(g.label) + '</span><span>' + g.items.length + ' ảnh</span></div>' +
+        '<div class="photo-grid">' + cardsHTML + '</div>' +
+      '</div>'
+    );
+  }).join('');
+
+  // Lazy-load thumbnails not yet cached
+  photos.forEach(function (m) {
+    if (photoBlobCache.has(m.id + ':thumb')) return;
+    fetchPhotoBlobUrl(m.id, 'thumb').then(function (url) {
+      const ph = wrap.querySelector('[data-photo-ph="' + m.id + '"]');
+      if (!ph) return;
+      if (url) {
+        const img = document.createElement('img');
+        img.className = 'photo-card-img';
+        img.setAttribute('data-photo-id', m.id);
+        img.src = url;
+        img.alt = m.note || m.petName || '';
+        ph.replaceWith(img);
+      } else {
+        ph.innerHTML = '📴<span>PC ngoại tuyến</span>';
+      }
+    });
+  });
+}
+
+
     initLogForm();
     renderAll();
+    refreshPhotoServerUI();
     fetchLocalWeather(false);
     if (getEndpoint()) {
       pullFromCloud(false);
       pullSensorsFromCloud(false);
+      pullPhotosFromCloud(true);
     }
+    testPhotoRemoteConnection(false);
   </script>
 </body>
 </html>
