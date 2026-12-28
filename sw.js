@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gecko-care-pwa-v1';
+const CACHE_NAME = 'gecko-care-pwa-v2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -17,6 +17,10 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const reqUrl = new URL(event.request.url);
+  if (reqUrl.origin !== self.location.origin || reqUrl.pathname.startsWith('/api/photos')) {
+    return;
+  }
   event.respondWith(
     fetch(event.request)
       .then((res) => {
